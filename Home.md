@@ -11,7 +11,7 @@ VT-x for isolation and the minimal Firecracker VMM).
 
 So you can match your isolation, security and feature requirement on a workload by workload basis.
 
-Here is a quick start guide based on https://github.com/clearlinux/cloud-native-setup/blob/master/clr-k8s-examples/README.md
+Here is a quick start guide based on the [README.md](https://github.com/clearlinux/cloud-native-setup/blob/master/clr-k8s-examples/README.md)
 
 Assuming you have vagrant setup
 
