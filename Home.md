@@ -30,8 +30,9 @@ vagrant destroy -f; NODES=1 CPUS=8 vagrant up --provider=libvirt
 
 #ssh into the vagrant VM
 vagrant ssh clr-01
+```
 
-
+```
 #Bring up a minimal kubernetes stack
 /vagrant/create_stack.sh minimal
 watch kubectl get po --all-namespaces
