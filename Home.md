@@ -33,12 +33,14 @@ vagrant ssh clr-01
 ```
 
 ```
+cd clr-k8s-examples
+
 #Bring up a minimal kubernetes stack
-/vagrant/create_stack.sh minimal
+./create_stack.sh minimal
 watch kubectl get po --all-namespaces
    
 # Run a Kata POD using firecracker
-kubectl apply -f /vagrant/tests/test-deploy-kata-fc.yaml
+kubectl apply -f ./tests/test-deploy-kata-fc.yaml
 
 #Wait for the POD to come up
 watch kubectl describe pod
@@ -47,10 +49,10 @@ watch kubectl describe pod
 http_proxy="" https_proxy="" curl -w "\n" -s $(kubectl get svc php-apache-kata-fc | awk 'NR==2 {print $3}')
    
 #Run a Kata POD using QEMU
-kubectl apply -f /vagrant/tests/test-deploy-kata-qemu.yaml
+kubectl apply -f ./tests/test-deploy-kata-qemu.yaml
 http_proxy="" https_proxy="" curl -w "\n" -s $(kubectl get svc php-apache-kata-qemu | awk 'NR==2 {print $3}')
    
 #Run a Kata POD using runc
-kubectl apply -f /vagrant/tests/test-deploy-runc.yaml
+kubectl apply -f ./tests/test-deploy-runc.yaml
 http_proxy="" https_proxy="" curl -w "\n" -s $(kubectl get svc php-apache-runc | awk 'NR==2 {print $3}')   
 ```
